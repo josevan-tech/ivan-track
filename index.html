@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="IVAN">
-<link id="pwa-manifest" rel="manifest" href="/manifest.json">
+<link id="pwa-manifest" rel="manifest" href="./manifest.json">
 <link id="pwa-icon" rel="icon" type="image/png">
 <link id="pwa-apple-icon" rel="apple-touch-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,8 +108,8 @@
       name: 'IVAN: Habits and Exercise Tracker',
       short_name: 'IVAN',
       description: 'Track daily habits, exercise, EXP, and rank.',
-      start_url: window.location.origin + '/',
-      scope: window.location.origin + '/',
+      start_url: window.location.href.split('?')[0].split('#')[0],
+      scope: new URL('./', window.location.href).href,
       display: 'standalone',
       orientation: 'portrait',
       background_color: '#050508',
@@ -685,7 +685,7 @@ toast('Password updated!');
 }
 else if(a==='sb-google'){
 if(!sb){toast('Add your Supabase URL and Publishable key first.');return}
-const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.href.split('#')[0]}});
+const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}});
 if(error){authNotice=error.message;render()}
 return;
 }
@@ -727,7 +727,7 @@ applyTheme();render();checkRank();
 // ==========================================
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(err => console.warn('SW registration:', err));
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => console.warn('SW registration:', err));
   });
 }
 </script>
